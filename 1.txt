@@ -1,0 +1,190 @@
+?   	github.com/beego/meego	[no test files]
+ok  	github.com/beego/meego/client/cache	(cached)
+--- FAIL: TestMemcacheCache (11.00s)
+    memcache_test.go:45: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/client/cache/memcache/memcache_test.go:45
+        	Error:      	Expected nil, but got: &fmt.wrapError{msg:"ERROR-5002002, could not put key-value to memcache, key: astaxie: dial tcp 127.0.0.1:11211: connect: connection refused", err:(*net.OpError)(0x59a3d8564550)}
+        	Test:       	TestMemcacheCache
+    memcache_test.go:47: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/client/cache/memcache/memcache_test.go:47
+        	Error:      	Should be true
+        	Test:       	TestMemcacheCache
+    memcache_test.go:54: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/client/cache/memcache/memcache_test.go:54
+        	Error:      	Expected nil, but got: &fmt.wrapError{msg:"ERROR-5002002, could not put key-value to memcache, key: astaxie: dial tcp 127.0.0.1:11211: connect: connection refused", err:(*net.OpError)(0x59a3d84b0050)}
+        	Test:       	TestMemcacheCache
+panic: interface conversion: interface {} is nil, not []uint8 [recovered, repanicked]
+
+goroutine 35 [running]:
+testing.tRunner.func1.2({0x102c53c18, 0x59a3d84a4270})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2128 +0x2c8
+panic({0x102c53c18?, 0x59a3d84a4270?})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/runtime/panic.go:859 +0x120
+github.com/beego/meego/client/cache/memcache.TestMemcacheCache(0x59a3d8550fc8)
+	/Users/cyclone/github/kumo-group/meego/client/cache/memcache/memcache_test.go:57 +0xc7c
+testing.tRunner(0x59a3d8550fc8, 0x102cbd4f8)
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/beego/meego/client/cache/memcache	11.292s
+ok  	github.com/beego/meego/client/cache/redis	(cached)
+--- FAIL: TestSsdbcacheCache (0.00s)
+    ssdb_test.go:26: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/client/cache/ssdb/ssdb_test.go:26
+        	Error:      	Expected nil, but got: &fmt.wrapError{msg:"ERROR-5002004, could not connect to SSDB, please check your connection info, network and firewall: 127.0.0.1:8888: dial tcp 127.0.0.1:8888: connect: connection refused", err:(*net.OpError)(0x2a1e47af0550)}
+        	Test:       	TestSsdbcacheCache
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x2 addr=0x48 pc=0x10477cd30]
+
+goroutine 4 [running]:
+testing.tRunner.func1.2({0x104a1fab0, 0x104aa28f0})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2128 +0x2c8
+panic({0x104a1fab0?, 0x104aa28f0?})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/runtime/panic.go:859 +0x120
+github.com/beego/meego/client/cache/ssdb.TestSsdbcacheCache(0x2a1e47adcfc8)
+	/Users/cyclone/github/kumo-group/meego/client/cache/ssdb/ssdb_test.go:29 +0xc0
+testing.tRunner(0x2a1e47adcfc8, 0x104a538c0)
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/beego/meego/client/cache/ssdb	0.521s
+ok  	github.com/beego/meego/client/httplib	(cached)
+ok  	github.com/beego/meego/client/httplib/filter/log	(cached)
+ok  	github.com/beego/meego/client/httplib/filter/opentelemetry	(cached)
+ok  	github.com/beego/meego/client/httplib/filter/opentracing	(cached)
+ok  	github.com/beego/meego/client/httplib/filter/prometheus	(cached)
+ok  	github.com/beego/meego/client/httplib/mock	(cached)
+?   	github.com/beego/meego/client/httplib/testing	[no test files]
+need driver and source!
+
+	Default DB Drivers.
+
+	  driver: url
+	   mysql: https://github.com/go-sql-driver/mysql
+	 sqlite3: https://github.com/mattn/go-sqlite3
+	postgres: https://github.com/lib/pq
+	tidb: https://github.com/pingcap/tidb
+
+	usage:
+
+	go Get -u github.com/beego/meego/client/orm
+	go Get -u github.com/go-sql-driver/mysql
+	go Get -u github.com/mattn/go-sqlite3
+	go Get -u github.com/lib/pq
+	go Get -u github.com/pingcap/tidb
+
+	#### MySQL
+	mysql -u root -e 'create database orm_test;'
+	export ORM_DRIVER=mysql
+	export ORM_SOURCE="root:@/orm_test?charset=utf8"
+	go test -v github.com/beego/meego/client/orm
+
+
+	#### Sqlite3
+	export ORM_DRIVER=sqlite3
+	export ORM_SOURCE='file:memory_test?mode=memory'
+	go test -v github.com/beego/meego/client/orm
+
+
+	#### PostgreSQL
+	psql -c 'create database orm_test;' -U postgres
+	export ORM_DRIVER=postgres
+	export ORM_SOURCE="user=postgres dbname=orm_test sslmode=disable"
+	go test -v github.com/beego/meego/client/orm
+
+	#### TiDB
+	export ORM_DRIVER=tidb
+	export ORM_SOURCE='memory://test/test'
+	go test -v github.com/beego/meego/pgk/orm
+
+	
+FAIL	github.com/beego/meego/client/orm	0.544s
+?   	github.com/beego/meego/client/orm/clauses	[no test files]
+ok  	github.com/beego/meego/client/orm/clauses/order_clause	(cached)
+ok  	github.com/beego/meego/client/orm/filter/bean	(cached)
+ok  	github.com/beego/meego/client/orm/filter/opentelemetry	(cached)
+ok  	github.com/beego/meego/client/orm/filter/opentracing	(cached)
+ok  	github.com/beego/meego/client/orm/filter/prometheus	(cached)
+ok  	github.com/beego/meego/client/orm/hints	(cached)
+?   	github.com/beego/meego/client/orm/internal/buffers	[no test files]
+?   	github.com/beego/meego/client/orm/internal/logs	[no test files]
+ok  	github.com/beego/meego/client/orm/internal/models	(cached)
+?   	github.com/beego/meego/client/orm/internal/utils	[no test files]
+?   	github.com/beego/meego/client/orm/migration	[no test files]
+ok  	github.com/beego/meego/client/orm/mock	(cached)
+ok  	github.com/beego/meego/core/admin	(cached)
+ok  	github.com/beego/meego/core/bean	(cached)
+ok  	github.com/beego/meego/core/berror	(cached)
+ok  	github.com/beego/meego/core/config	(cached)
+ok  	github.com/beego/meego/core/config/env	(cached)
+init global config instance failed. If you do not use this, just ignore it.  open conf/app.conf: no such file or directory
+--- FAIL: TestEtcdConfigerProvider_Parse (3.00s)
+    config_test.go:30: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/core/config/etcd/config_test.go:30
+        	Error:      	Expected nil, but got: &fmt.wrapError{msg:"create etcd client failed: context deadline exceeded", err:context.deadlineExceededError{}}
+        	Test:       	TestEtcdConfigerProvider_Parse
+    config_test.go:31: 
+        	Error Trace:	/Users/cyclone/github/kumo-group/meego/core/config/etcd/config_test.go:31
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestEtcdConfigerProvider_Parse
+--- FAIL: TestEtcdConfiger (3.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x2 addr=0xa0 pc=0x1026f9560]
+
+goroutine 41 [running]:
+testing.tRunner.func1.2({0x102f49d38, 0x10307d590})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2128 +0x2c8
+panic({0x102f49d38?, 0x10307d590?})
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/runtime/panic.go:859 +0x120
+github.com/beego/meego/core/config/etcd.TestEtcdConfiger(0x982794386c8)
+	/Users/cyclone/github/kumo-group/meego/core/config/etcd/config_test.go:38 +0x50
+testing.tRunner(0x982794386c8, 0x1030157f0)
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.27.2/libexec/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/beego/meego/core/config/etcd	6.772s
+ok  	github.com/beego/meego/core/config/json	(cached)
+ok  	github.com/beego/meego/core/config/toml	(cached)
+ok  	github.com/beego/meego/core/config/xml	(cached)
+ok  	github.com/beego/meego/core/config/yaml	(cached)
+ok  	github.com/beego/meego/core/logs	(cached)
+?   	github.com/beego/meego/core/logs/alils	[no test files]
+ok  	github.com/beego/meego/core/logs/es	(cached)
+ok  	github.com/beego/meego/core/utils	(cached)
+?   	github.com/beego/meego/core/utils/pagination	[no test files]
+ok  	github.com/beego/meego/core/validation	(cached)
+ok  	github.com/beego/meego/server/web	(cached)
+ok  	github.com/beego/meego/server/web/captcha	(cached)
+ok  	github.com/beego/meego/server/web/context	(cached)
+ok  	github.com/beego/meego/server/web/context/param	(cached)
+ok  	github.com/beego/meego/server/web/filter/apiauth	(cached)
+?   	github.com/beego/meego/server/web/filter/auth	[no test files]
+ok  	github.com/beego/meego/server/web/filter/authz	(cached)
+ok  	github.com/beego/meego/server/web/filter/cors	(cached)
+ok  	github.com/beego/meego/server/web/filter/opentracing	(cached)
+ok  	github.com/beego/meego/server/web/filter/prometheus	(cached)
+ok  	github.com/beego/meego/server/web/filter/ratelimit	(cached)
+ok  	github.com/beego/meego/server/web/filter/session	(cached)
+?   	github.com/beego/meego/server/web/grace	[no test files]
+ok  	github.com/beego/meego/server/web/mock	(cached)
+?   	github.com/beego/meego/server/web/pagination	[no test files]
+ok  	github.com/beego/meego/server/web/session	3.461s
+ok  	github.com/beego/meego/server/web/session/couchbase	(cached)
+ok  	github.com/beego/meego/server/web/session/ledis	1.068s
+?   	github.com/beego/meego/server/web/session/memcache	[no test files]
+?   	github.com/beego/meego/server/web/session/mysql	[no test files]
+?   	github.com/beego/meego/server/web/session/postgres	[no test files]
+ok  	github.com/beego/meego/server/web/session/redis	(cached)
+ok  	github.com/beego/meego/server/web/session/redis_cluster	(cached)
+ok  	github.com/beego/meego/server/web/session/redis_sentinel	(cached)
+ok  	github.com/beego/meego/server/web/session/ssdb	(cached)
+?   	github.com/beego/meego/server/web/swagger	[no test files]
+ok  	github.com/beego/meego/task	(cached)
+?   	github.com/beego/meego/test	[no test files]
+FAIL
