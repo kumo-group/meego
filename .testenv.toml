@@ -1,0 +1,12 @@
+[memcache]
+addr = ""
+
+[ssdb]
+addr = ""
+
+[etcd]
+endpoints = []
+
+[orm]
+driver = ""
+source = ""
